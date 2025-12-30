@@ -29,7 +29,13 @@ Route::middleware('auth:sanctum')->group(function () {
     // 5.1 & 5.2 & 5.3 Mượn sách, Trả sách, Lịch sử của tôi
     Route::post('/borrows', [BorrowController::class, 'borrow']);
     Route::put('/borrows/{id}/return', [BorrowController::class, 'returnBook']);
-    Route::get('/my-borrows', [BorrowController::class, 'myHistory']);
+    Route::get('/users/{id}/borrows', [BorrowController::class, 'userHistory']);
+    Route::get('/books/{id}/borrows', [BorrowController::class, 'bookHistory']);
+    Route::get('/books/search', [BookController::class, 'search']); // Route tìm kiếm nâng cao
+    Route::apiResource('books', BookController::class); // Bao gồm index, store, show, update, destroy
+
+    // borrow routes
+    Route::post('/borrows', [BorrowController::class, 'borrow']);
 
     // --- NHÓM CHỈ ADMIN (Phải có Role Admin mới vào được) ---
     Route::middleware('role:admin')->group(function () {
@@ -47,5 +53,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/books', [BookController::class, 'store']);
         Route::put('/books/{id}', [BookController::class, 'update']);
         Route::delete('/books/{id}', [BookController::class, 'destroy']);
+        
+        Route::get('/borrows/active', [BorrowController::class, 'activeBorrows']);
     });
 });
